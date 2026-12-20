@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>林偵華｜斜槓資管人 × 無人機操作士 個人簡介網站</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-secondary: #111827;
+      --card: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --success: #34d399;
+      --warn: #fbbf24;
+      --shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+      --radius: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-secondary: #e8eef7;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.2);
+      --success: #059669;
+      --warn: #d97706;
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--success));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.72);
+      border-bottom: 1px solid var(--card-border);
+      transition: var(--transition);
+    }
+
+    [data-theme="light"] nav {
+      background: rgba(244, 247, 251, 0.82);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-icon {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    section {
+      margin-bottom: 4.2rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.6rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      padding-top: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.18;
+      font-weight: 900;
+      margin-bottom: 0.8rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .typewriter-box {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 1.9rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.2em;
+      background: var(--accent);
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 1.4rem;
+      max-width: 60ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 10px 24px var(--accent-glow);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Profile Card */
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 12px 28px var(--accent-glow);
+      margin-bottom: 1rem;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 1.3rem;
+      right: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .meta-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .meta-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed var(--card-border);
+      gap: 0.5rem;
+    }
+
+    .meta-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .meta-val {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Quick Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 1.2rem 1rem;
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Timeline & About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity: 0.55;
+    }
+
+    .tl-item {
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -1.5rem;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .tl-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .tl-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin: 0.15rem 0;
+    }
+
+    .tl-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skill-bars {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Filterable Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Interactive Playground Grid */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+
+    /* Car Audio EQ Simulator */
+    .eq-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0 1.2rem;
+    }
+
+    .preset-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .eq-sliders {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .eq-band {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.75rem 0.4rem;
+      border-radius: 14px;
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .eq-band input[type="range"] {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 24px;
+      height: 110px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .eq-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .eq-freq {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .visualizer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 54px;
+      gap: 5px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.35);
+      margin-bottom: 1rem;
+    }
+
+    [data-theme="light"] .visualizer {
+      background: rgba(15, 23, 42, 0.07);
+    }
+
+    .v-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      height: 18%;
+      transition: height 0.14s ease;
+    }
+
+    /* Random Lifestyle Gacha */
+    .gacha-display {
+      min-height: 155px;
+      border-radius: 16px;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .gacha-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .gacha-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .gacha-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Pomodoro & Guestbook */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+    }
+
+    .pomo-time {
+      font-size: 3rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      letter-spacing: 0.05em;
+      margin: 0.8rem 0;
+      color: var(--accent);
+    }
+
+    .pomo-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .guest-form {
+      display: flex;
+      gap: 0.6rem;
+      margin: 0.9rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .guest-form input {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .guest-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .msg-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      max-height: 185px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .msg-item {
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(148, 163, 184, 0.08);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .msg-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 560px;
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      border: none;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.75rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.28s ease;
+      z-index: 1500;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid,
+      .playground-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .eq-sliders {
+        gap: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>林偵華 · ZHEN-HUA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#projects">作品與實作</a></li>
+        <li><a href="#interactive">互動實驗室</a></li>
+        <li><a href="#tools">番茄鐘＆留言</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="likeBtn" title="給偵華一個讚">
+          <span>👍</span>
+          <span id="likeCount">18</span>
+        </button>
+        <button class="btn-icon" id="themeToggle" title="切換深淺模式">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">淺色</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero reveal visible">
+      <div>
+        <div class="badge-row">
+          <span class="badge">📍 屏東佳冬 ⇄ 花蓮駐點</span>
+          <span class="badge">🎓 正修科大 資管系二技</span>
+          <span class="badge">🚁 陸軍無人機操作士</span>
+        </div>
+        <h1>哈囉，我是 <span class="gradient-text">林偵華</span></h1>
+        <div class="typewriter-box">
+          <span id="typewriter"></span><span class="cursor"></span>
+        </div>
+        <p class="hero-bio">
+          一個把「軍旅紀律」與「資訊管理思維」混搭得剛剛好的人。白天在花蓮負責無人機操作與通資任務，課餘就讀正修科技大學資管系二技，熱愛動手寫自動化腳本、玩雷射雕刻、研究車用音響重低音調校，也喜歡用 AI 工具把生活與工作流程變得更順手。
+        </p>
+        <div class="hero-cta">
+          <a href="#interactive" class="btn-primary">🎛️ 玩玩我的互動實驗室</a>
+          <button class="btn-outline" id="copyBioBtn">📋 複製精簡自我介紹</button>
+        </div>
+      </div>
+
+      <div class="card profile-card">
+        <span class="status-pill"><span class="pulse-dot"></span> 持續進化中</span>
+        <div class="avatar-ring">華</div>
+        <h2 style="font-size: 1.25rem; font-weight: 800;">林偵華 Lin Zhen-Hua</h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.15rem;">
+          實作派斜槓青年｜科技 × 音樂 × 自駕生活
+        </p>
+        <ul class="meta-list">
+          <li><span class="meta-label">家鄉</span><span class="meta-val">屏東縣佳冬鄉</span></li>
+          <li><span class="meta-label">星座 / 生日</span><span class="meta-val">獅子座 · 08/15</span></li>
+          <li><span class="meta-label">專業領域</span><span class="meta-val">無人機操作 / 通資 / 資管</span></li>
+          <li><span class="meta-label">常用工具</span><span class="meta-val">Python / GAS / AI 協作</span></li>
+          <li><span class="meta-label">本機即時時間</span><span class="meta-val" id="liveClock">--:--:--</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <section class="stats-grid reveal">
+      <div class="card stat-box">
+        <div class="stat-num" data-target="6">0</div>
+        <div class="stat-label">跨領域實作專案</div>
+      </div>
+      <div class="card stat-box">
+        <div class="stat-num" data-target="2">0</div>
+        <div class="stat-label">軍旅專長轉換（通資→無人機）</div>
+      </div>
+      <div class="card stat-box">
+        <div class="stat-num" data-target="5">0</div>
+        <div class="stat-label">段車用 EQ 調音堅持</div>
+      </div>
+      <div class="card stat-box">
+        <div class="stat-num" data-target="100">0</div>
+        <div class="stat-label">% 實作與自學熱忱</div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section id="about" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">ABOUT &amp; SKILLS</div>
+        <h2 class="section-title">斜槓軌跡與核心能力</h2>
+        <p class="section-desc">從通資線路到無人機空域，從自動化腳本到數位行銷，持續累積跨界實戰力。</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <h3 style="margin-bottom: 1.1rem; font-size: 1.1rem;">🧭 成長與角色歷程</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-time">現職 · 2026</div>
+              <div class="tl-title">陸軍無人機操作士（花蓮）</div>
+              <div class="tl-desc">轉任無人機領域，同步精進遙控無人機學科（空氣動力學、航空氣象、飛行生理與民航法規）與實務操作。</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">在學中 · 正修科技大學</div>
+              <div class="tl-title">資訊管理系（二技）</div>
+              <div class="tl-desc">結合職場實務修習網路概論、智慧商務導論、數位行銷實務等課程，將生成式 AI 與 RAG 導入專題應用。</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">過往歷練</div>
+              <div class="tl-title">通資作業士（有線電與網路維運）</div>
+              <div class="tl-desc">培養嚴謹的故障排除思維、SOP 標準化建立能力，以及對通訊網路架構的實務理解。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 1.1rem; font-size: 1.1rem;">⚡ 技能雷達指標</h3>
+          <div class="skill-bars" id="skillBars">
+            <div>
+              <div class="skill-head"><span>AI 工具協作與自動化流程（GAS / Sheets / LINE Bot）</span><span>90%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+            </div>
+            <div>
+              <div class="skill-head"><span>無人機操作與通資故障排除</span><span>88%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="88%"></div></div>
+            </div>
+            <div>
+              <div class="skill-head"><span>Python / 網頁前端（HTML/CSS/JS）與 GitHub Pages</span><span>82%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="82%"></div></div>
+            </div>
+            <div>
+              <div class="skill-head"><span>數位行銷架構（STP / SEO 健檢 / 品牌頁設計）</span><span>80%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="80%"></div></div>
+            </div>
+            <div>
+              <div class="skill-head"><span>雷射雕刻向量創作 &amp; 車用音響 EQ 調音</span><span>86%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="86%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">PORTFOLIO &amp; PROJECTS</div>
+        <h2 class="section-title">實作專案與數位作品集</h2>
+        <p class="section-desc">點擊分類篩選，或點選任一張卡片查看詳細專案亮點。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部作品</button>
+        <button class="filter-btn" data-filter="dev">自動化與程式</button>
+        <button class="filter-btn" data-filter="marketing">數位行銷與網頁</button>
+        <button class="filter-btn" data-filter="craft">創意與實務工具</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="card project-card" data-cat="dev"
+          data-title="個人行動儀表板 Web App"
+          data-detail="整合高雄天氣預報、美金/日圓/歐元即時匯率、可自訂咖啡館白噪音番茄鐘、Google 搜尋列、蔡依林最新動態以及與 Google Sheets 同步的待辦清單，打造一站式手機友善日常首頁。">
+          <div>
+            <div class="project-tag">自動化與程式</div>
+            <h3 class="project-title">個人行動儀表板 Web App</h3>
+            <p class="project-desc">結合天氣、匯率、番茄鐘、追星新聞與雲端待辦清單的專屬行動首頁。</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip">HTML/JS</span>
+            <span class="chip">API 串接</span>
+            <span class="chip">Google Sheets</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="dev"
+          data-title="LINE Bot 雲端歸檔機器人"
+          data-detail="使用 Google Apps Script 串接 LINE Messaging API、Google Sheets 與 Google Drive，自動記錄訊息、將上傳的多媒體檔案歸檔至雲端並回傳連結，同時支援關鍵字自動回覆。">
+          <div>
+            <div class="project-tag">自動化與程式</div>
+            <h3 class="project-title">LINE Bot 雲端歸檔機器人</h3>
+            <p class="project-desc">串接 GAS 與 Google Drive，實現訊息紀錄、檔案自動備份與關鍵字回覆。</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip">GAS</span>
+            <span class="chip">LINE Bot</span>
+            <span class="chip">Google Drive</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="dev"
+          data-title="AI 輔助交接合規（RAG 專題）"
+          data-detail="資管課程期中專題，運用檢索增強生成（RAG）結合大型語言模型，協助快速查詢交接規範、SOP 與注意事項，減少人工漏項並提升交接效率。">
+          <div>
+            <div class="project-tag">自動化與程式</div>
+            <h3 class="project-title">AI 輔助交接合規專題</h3>
+            <p class="project-desc">透過 RAG 架構結合生成式 AI，打造智慧化的交接查核與知識問答流程。</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip">RAG</span>
+            <span class="chip">Gen AI</span>
+            <span class="chip">SOP 標準化</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="marketing"
+          data-title="拾光冷萃 TimeBrew 品牌網站"
+          data-detail="針對忙碌上班族與通勤族打造的單頁式產品展示網站，完整規劃 STP 定位、SEO 標題與結構、響應式排版與互動式體驗組挑選摘要流程。">
+          <div>
+            <div class="project-tag">數位行銷與網頁</div>
+            <h3 class="project-title">拾光冷萃 TimeBrew 品牌頁</h3>
+            <p class="project-desc">結合數位行銷策略與無痛網頁建置，完成品牌視覺與互動式商品選購流程。</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip">RWD</span>
+            <span class="chip">SEO</span>
+            <span class="chip">品牌策略</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="craft"
+          data-title="自動化年度休假統計系統"
+          data-detail="為團隊設計的 116 年自動化 Excel 休假追蹤表，整合事假、病假、公假、慰假與補假餘額自動運算，並結合留守排班欄位，大幅降低人工對帳錯誤。">
+          <div>
+            <div class="project-tag">創意與實務工具</div>
+            <h3 class="project-title">自動化年度休假統計系統</h3>
+            <p class="project-desc">公式自動化計算多項假別餘額與留守表，讓行政管理一目了然。</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip">Excel 自動化</span>
+            <span class="chip">排班管理</span>
+          </div>
+        </article>
+
+        <article class="card project-card" data-cat="craft"
+          data-title="客製化雷射雕刻藝術創作"
+          data-detail="將高對比黑白向量線條與手寫字體結合雷射雕刻工藝，製作過 8x8 肖像、Snoopy 主題圖騰以及學長姊退伍紀念牌，把心意化為實體收藏。">
+          <div>
+            <div class="project-tag">創意與實務工具</div>
+            <h3 class="project-title">客製化雷射雕刻作品</h3>
+            <p class="project-desc">結合黑白高對比向量設計與雷雕工藝，打造專屬退伍紀念牌與手繪小物。</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip">雷射雕刻</span>
+            <span class="chip">向量設計</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LAB -->
+    <section id="interactive" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">INTERACTIVE LAB</div>
+        <h2 class="section-title">偵華的專屬互動實驗室</h2>
+        <p class="section-desc">把我的日常興趣做成可以直接操作的互動小玩具，歡迎動手試試看！</p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Feature 1: Car Audio EQ Simulator -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <div>
+              <h3 style="font-size: 1.12rem;">🔊 車用音響 EQ 調音模擬器</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">開車聽歌的堅持：重低音要飽滿，高音也不能被吃掉！</p>
+            </div>
+            <button class="btn-primary" id="audioToggleBtn" style="padding: 0.5rem 0.95rem; font-size: 0.84rem;">
+              ▶ 試聽節奏音效
+            </button>
+          </div>
+
+          <div class="eq-presets">
+            <button class="preset-btn active" data-preset="custom">⭐ 偵華特調</button>
+            <button class="preset-btn" data-preset="rock">🎸 Rock</button>
+            <button class="preset-btn" data-preset="pop">🎤 Pop</button>
+            <button class="preset-btn" data-preset="jazz">🎷 Jazz</button>
+            <button class="preset-btn" data-preset="flat">⚖️ Default</button>
+          </div>
+
+          <div class="visualizer" id="visualizer"></div>
+
+          <div class="eq-sliders">
+            <div class="eq-band">
+              <span class="eq-val" id="val0">+7 dB</span>
+              <input type="range" min="-10" max="10" value="7" data-band="0" />
+              <span class="eq-freq">50 Hz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="val1">+4 dB</span>
+              <input type="range" min="-10" max="10" value="4" data-band="1" />
+              <span class="eq-freq">200 Hz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="val2">+1 dB</span>
+              <input type="range" min="-10" max="10" value="1" data-band="2" />
+              <span class="eq-freq">1K Hz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="val3">+4 dB</span>
+              <input type="range" min="-10" max="10" value="4" data-band="3" />
+              <span class="eq-freq">3K Hz</span>
+            </div>
+            <div class="eq-band">
+              <span class="eq-val" id="val4">+6 dB</span>
+              <input type="range" min="-10" max="10" value="6" data-band="4" />
+              <span class="eq-freq">8K Hz</span>
+            </div>
+          </div>
+          <p id="eqComment" style="font-size: 0.84rem; color: var(--accent); font-weight: 600;">
+            🎧 目前評語：低頻厚實有彈性、高頻人聲清亮不悶，最適合夜間兜風播放 JOLIN 或獨立樂團！
+          </p>
+        </div>
+
+        <!-- Feature 2: Random Lifestyle Gacha -->
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3 style="font-size: 1.12rem;">🎲 休假日常抽抽樂</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">想知道我放假或課餘都在做什麼？按一下抽出今日行程！</p>
+
+            <div class="gacha-display" id="gachaBox">
+              <div class="gacha-emoji" id="gachaEmoji">🚗</div>
+              <div class="gacha-title" id="gachaTitle">準備好抽一張我的斜槓日常卡了嗎？</div>
+              <div class="gacha-note" id="gachaNote">包含音樂、自駕研究、程式開發、雷雕與美食模式</div>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="drawBtn" style="width:100%; justify-content:center;">
+            ✨ 隨機抽出偵華的日常模式
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POMODORO & GUESTBOOK -->
+    <section id="tools" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">MINI TOOLS &amp; INTERACTION</div>
+        <h2 class="section-title">專注番茄鐘 ＆ 訪客留言板</h2>
+        <p class="section-desc">順手留下一個足跡，或直接打開番茄鐘一起專心完成作業！</p>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size: 1.1rem;">🍅 迷你專注番茄鐘</h3>
+            <span class="badge" id="pomoModeLabel">專注模式 25m</span>
+          </div>
+          <div class="pomo-time" id="pomoDisplay">25:00</div>
+          <div class="pomo-controls">
+            <button class="btn-primary" id="pomoStartBtn" style="padding:0.55rem 1.1rem;">開始</button>
+            <button class="btn-outline" id="pomoResetBtn" style="padding:0.55rem 1.1rem;">重設</button>
+            <button class="btn-outline" id="pomoSwitchBtn" style="padding:0.55rem 1.1rem;">切換休息 5m</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1.1rem;">💬 訪客互動留言板</h3>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">留言會儲存在你的瀏覽器本地端（localStorage），重新整理也不會不見。</p>
+          <form class="guest-form" id="guestForm">
+            <input type="text" id="guestName" placeholder="你的暱稱（如：老師／同學）" maxlength="16" required />
+            <input type="text" id="guestMsg" placeholder="想對偵華說的話..." maxlength="60" required />
+            <button type="submit" class="btn-primary" style="padding:0.6rem 1.1rem;">送出</button>
+          </form>
+          <ul class="msg-list" id="msgList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 林偵華 Lin Zhen-Hua · 與 Gemini 協作設計建置並部署於 GitHub Pages</p>
+    <p style="margin-top:0.3rem; font-size:0.78rem;">單一 HTML 檔零外部依賴｜支援深淺色主題、Web Audio 調音模擬、互動篩選與本地資料保存</p>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="關閉">×</button>
+      <div class="project-tag" id="modalCat"></div>
+      <h3 id="modalTitle" style="font-size:1.35rem; margin-bottom:0.75rem;"></h3>
+      <p id="modalDetail" style="color:var(--text-muted); font-size:0.95rem; line-height:1.8;"></p>
+    </div>
+  </div>
+
+  <div id="toast">已複製到剪貼簿！</div>
+
+  <script>
+    // 1. Theme Toggle with localStorage
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('lzh_theme', theme);
+      if (theme === 'light') {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = '深色';
+      } else {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = '淺色';
+      }
+    }
+    applyTheme(localStorage.getItem('lzh_theme') || 'dark');
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // 2. Reading Progress Bar
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = percent + '%';
+    });
+
+    // 3. Live Clock
+    const liveClock = document.getElementById('liveClock');
+    function updateClock() {
+      const now = new Date();
+      liveClock.textContent = now.toLocaleTimeString('zh-TW', { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 4. Typewriter Effect
+    const roles = [
+      '陸軍無人機操作士 🚁',
+      '正修科大資管系二技學生 💻',
+      '自動化腳本與 AI 工具玩家 🤖',
+      '重低音車用音響調音愛好者 🔊',
+      '客製化雷射雕刻創作者 ✨'
+    ];
+    const twEl = document.getElementById('typewriter');
+    let rIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const current = roles[rIdx];
+      if (!deleting) {
+        twEl.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1700);
+          return;
+        }
+      } else {
+        twEl.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          rIdx = (rIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 42 : 85);
+    }
+    typeLoop();
+
+    // 5. Toast Helper & Copy Bio
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+    }
+
+    document.getElementById('copyBioBtn').addEventListener('click', () => {
+      const text = '大家好，我是林偵華，來自屏東佳冬、目前駐點花蓮擔任陸軍無人機操作士，同時就讀正修科技大學資管系二技。平時熱愛自動化開發（Python/GAS/LINE Bot）、AI 協作、雷射雕刻，也是喜歡開車聽音樂與研究音響 EQ 的斜槓青年！';
+      navigator.clipboard?.writeText(text).then(() => showToast('✅ 已複製林偵華的精簡自我介紹！'))
+        .catch(() => showToast('📋 瀏覽器不支援自動複製，請手動選取'));
+    });
+
+    // 6. Like Counter
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCountEl = document.getElementById('likeCount');
+    let likes = Number(localStorage.getItem('lzh_likes') || 18);
+    likeCountEl.textContent = likes;
+    likeBtn.addEventListener('click', () => {
+      likes++;
+      localStorage.setItem('lzh_likes', likes);
+      likeCountEl.textContent = likes;
+      showToast('🙌 感謝你的按讚支持！');
+    });
+
+    // 7. Scroll Reveal + Counter + Skill Bar Animation
+    let countersAnimated = false;
+    let skillsAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.classList.contains('stats-grid') && !countersAnimated) {
+            countersAnimated = true;
+            document.querySelectorAll('.stat-num').forEach(el => {
+              const target = Number(el.dataset.target);
+              let curr = 0;
+              const step = Math.max(1, Math.ceil(target / 28));
+              const timer = setInterval(() => {
+                curr += step;
+                if (curr >= target) {
+                  el.textContent = target + (target === 100 ? '%' : '+');
+                  clearInterval(timer);
+                } else {
+                  el.textContent = curr;
+                }
+              }, 30);
+            });
+          }
+          if (entry.target.id === 'about' && !skillsAnimated) {
+            skillsAnimated = true;
+            document.querySelectorAll('.bar-fill').forEach(bar => {
+              bar.style.width = bar.dataset.width;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 8. Project Filter & Modal
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        projectCards.forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('projectModal');
+    const modalCat = document.getElementById('modalCat');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDetail = document.getElementById('modalDetail');
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalCat.textContent = card.querySelector('.project-tag').textContent;
+        modalTitle.textContent = card.dataset.title;
+        modalDetail.textContent = card.dataset.detail;
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // 9. Car Audio EQ Simulator + Web Audio Synth Groove
+    const presets = {
+      custom: [7, 4, 1, 4, 6],
+      rock: [6, 3, -1, 4, 5],
+      pop: [2, 4, 3, 2, 4],
+      jazz: [3, 2, 4, 3, 2],
+      flat: [0, 0, 0, 0, 0]
+    };
+    const sliders = document.querySelectorAll('.eq-band input[type="range"]');
+    const eqComment = document.getElementById('eqComment');
+    const visualizer = document.getElementById('visualizer');
+    const vBars = [];
+    for (let i = 0; i < 20; i++) {
+      const b = document.createElement('div');
+      b.className = 'v-bar';
+      visualizer.appendChild(b);
+      vBars.push(b);
+    }
+
+    let audioCtx = null;
+    let filters = [];
+    let isPlaying = false;
+    let beatTimer = null;
+    let stepIdx = 0;
+
+    function getEqValues() {
+      return Array.from(sliders).map(s => Number(s.value));
+    }
+
+    function updateEqUI() {
+      const vals = getEqValues();
+      vals.forEach((v, i) => {
+        document.getElementById('val' + i).textContent = (v > 0 ? '+' : '') + v + ' dB';
+        if (filters[i]) filters[i].gain.value = v;
+      });
+      const bass = (vals[0] + vals[1]) / 2;
+      const treble = (vals[3] + vals[4]) / 2;
+      if (bass >= 5 && treble >= 4) {
+        eqComment.textContent = '🎧 目前評語：重低音渾厚有力、高音清亮不悶，完全命中偵華的車用黃金曲線！';
+      } else if (bass >= 5 && treble < 1) {
+        eqComment.textContent = '🔊 目前評語：低音很猛，但高音稍微偏暗，拉高 3K–8K Hz 會更通透！';
+      } else if (bass < 1 && treble >= 4) {
+        eqComment.textContent = '✨ 目前評語：人聲與樂器細節非常清晰，適合輕音樂與抒情歌。';
+      } else {
+        eqComment.textContent = '⚖️ 目前評語：三頻均衡自然，耐聽不疲勞的標準設定。';
+      }
+      if (!isPlaying) {
+        vBars.forEach((bar, idx) => {
+          const bandVal = vals[Math.min(4, Math.floor(idx / 4))];
+          const h = Math.max(12, Math.min(95, 42 + bandVal * 4.5 + (idx % 2 ? 6 : -4)));
+          bar.style.height = h + '%';
+        });
+      }
+    }
+
+    sliders.forEach(s => s.addEventListener('input', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      updateEqUI();
+    }));
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const arr = presets[btn.dataset.preset];
+        sliders.forEach((s, i) => s.value = arr[i]);
+        updateEqUI();
+      });
+    });
+
+    function playSynthStep() {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const firstFilter = filters[0];
+
+      // Kick on 0, 4, 8, 12
+      if (stepIdx % 4 === 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(135, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        gain.gain.setValueAtTime(0.42, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(firstFilter);
+        osc.start(now);
+        osc.stop(now + 0.23);
+      }
+
+      // Hi-hat on odd steps
+      if (stepIdx % 2 === 1) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(5200, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(firstFilter);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+
+      // Melodic synth note
+      const notes = [220, 261.6, 329.6, 293.7, 220, 329.6, 392.0, 329.6];
+      if (stepIdx % 2 === 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(notes[(stepIdx / 2) % notes.length], now);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(firstFilter);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+
+      // Animate visualizer bars with current EQ weights
+      const vals = getEqValues();
+      vBars.forEach((bar, idx) => {
+        const bandVal = vals[Math.min(4, Math.floor(idx / 4))];
+        const pulse = (stepIdx % 4 === 0 && idx < 6) ? 28 : Math.random() * 24;
+        const h = Math.max(12, Math.min(98, 36 + bandVal * 4 + pulse));
+        bar.style.height = h + '%';
+      });
+
+      stepIdx = (stepIdx + 1) % 16;
+    }
+
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    audioToggleBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const freqs = [50, 200, 1000, 3000, 8000];
+          const vals = getEqValues();
+          filters = freqs.map((f, i) => {
+            const flt = audioCtx.createBiquadFilter();
+            flt.type = i === 0 ? 'lowshelf' : (i === 4 ? 'highshelf' : 'peaking');
+            flt.frequency.value = f;
+            flt.gain.value = vals[i];
+            return flt;
+          });
+          for (let i = 0; i < filters.length - 1; i++) {
+            filters[i].connect(filters[i + 1]);
+          }
+          filters[filters.length - 1].connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        audioToggleBtn.textContent = '⏹ 停止試聽';
+        beatTimer = setInterval(playSynthStep, 180);
+      } else {
+        isPlaying = false;
+        clearInterval(beatTimer);
+        audioToggleBtn.textContent = '▶ 試聽節奏音效';
+        updateEqUI();
+      }
+    });
+    updateEqUI();
+
+    // 10. Random Lifestyle Gacha
+    const lifestyles = [
+      { emoji: '🚗', title: '夜間自駕＋重低音兜風模式', note: '把車用 EQ 調到低音紮實、高音清亮，順便研究下一台心儀的跨界 CUV！' },
+      { emoji: '🎤', title: 'JOLIN ＆ 獨立樂團練歌房', note: '用 HomePod 放 Apple Music 或逛 StreetVoice，發掘好聽的新歌單。' },
+      { emoji: '🤖', title: '自動化極客模式啟動', note: '打開 Python 或 Google Apps Script，把重複瑣碎的事全部變成一鍵完成。' },
+      { emoji: '🔥', title: '鍋物與燒肉美食雷達', note: '工作念書之餘，來一鍋熱騰騰的湯鍋或燒肉慰勞自己，幸福感瞬間拉滿。' },
+      { emoji: '✨', title: '雷射雕刻手作實驗室', note: '畫出高對比黑白向量線條，把創意與祝福刻進專屬紀念品裡。' },
+      { emoji: '🚁', title: '無人機飛安學科衝刺', note: '複習空氣動力學、航空氣象與民航法規，持續強化專業實力！' }
+    ];
+    const gachaEmoji = document.getElementById('gachaEmoji');
+    const gachaTitle = document.getElementById('gachaTitle');
+    const gachaNote = document.getElementById('gachaNote');
+
+    document.getElementById('drawBtn').addEventListener('click', () => {
+      let ticks = 0;
+      const spin = setInterval(() => {
+        const tmp = lifestyles[Math.floor(Math.random() * lifestyles.length)];
+        gachaEmoji.textContent = tmp.emoji;
+        gachaTitle.textContent = tmp.title;
+        gachaNote.textContent = '抽取中...';
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(spin);
+          const pick = lifestyles[Math.floor(Math.random() * lifestyles.length)];
+          gachaEmoji.textContent = pick.emoji;
+          gachaTitle.textContent = pick.title;
+          gachaNote.textContent = pick.note;
+        }
+      }, 65);
+    });
+
+    // 11. Mini Pomodoro Timer
+    let isBreak = false;
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    const pomoDisplay = document.getElementById('pomoDisplay');
+    const pomoStartBtn = document.getElementById('pomoStartBtn');
+    const pomoModeLabel = document.getElementById('pomoModeLabel');
+    const pomoSwitchBtn = document.getElementById('pomoSwitchBtn');
+
+    function renderPomo() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      pomoDisplay.textContent = `${m}:${s}`;
+    }
+
+    pomoStartBtn.addEventListener('click', () => {
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoStartBtn.textContent = '繼續';
+      } else {
+        pomoStartBtn.textContent = '暫停';
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            renderPomo();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            pomoStartBtn.textContent = '開始';
+            showToast(isBreak ? '⏰ 休息結束，準備回來專注！' : '🎉 專注完成！起來喝口水吧！');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('pomoResetBtn').addEventListener('click', () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = isBreak ? 5 * 60 : 25 * 60;
+      pomoStartBtn.textContent = '開始';
+      renderPomo();
+    });
+
+    pomoSwitchBtn.addEventListener('click', () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      isBreak = !isBreak;
+      pomoSeconds = isBreak ? 5 * 60 : 25 * 60;
+      pomoModeLabel.textContent = isBreak ? '休息模式 5m' : '專注模式 25m';
+      pomoSwitchBtn.textContent = isBreak ? '切換專注 25m' : '切換休息 5m';
+      pomoStartBtn.textContent = '開始';
+      renderPomo();
+    });
+
+    // 12. Guestbook with localStorage
+    const defaultMsgs = [
+      { name: 'Gemini AI', text: '這個個人網站把你的斜槓特色都放進去了，祝作業高分過關！', time: '剛剛' }
+    ];
+    const msgList = document.getElementById('msgList');
+    let messages = JSON.parse(localStorage.getItem('lzh_guestbook') || 'null') || defaultMsgs;
+
+    function renderMsgs() {
+      msgList.innerHTML = '';
+      messages.forEach(m => {
+        const li = document.createElement('li');
+        li.className = 'msg-item';
+        const left = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = m.name + '：';
+        left.appendChild(strong);
+        left.appendChild(document.createTextNode(m.text));
+        const right = document.createElement('span');
+        right.className = 'msg-time';
+        right.textContent = m.time;
+        li.appendChild(left);
+        li.appendChild(right);
+        msgList.appendChild(li);
+      });
+    }
+    renderMsgs();
+
+    document.getElementById('guestForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const text = document.getElementById('guestMsg').value.trim();
+      if (!name || !text) return;
+      const time = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+      messages.unshift({ name, text, time });
+      localStorage.setItem('lzh_guestbook', JSON.stringify(messages));
+      renderMsgs();
+      e.target.reset();
+      showToast('💬 留言已成功張貼！');
+    });
+  </script>
+</body>
+</html>
